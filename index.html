@@ -1233,7 +1233,7 @@ function guideSlide(poster, layout) {
 }
 
 function renderDeck(d,s,i){
- const top=h('div','viewer-head wrap',h('div','breadcrumbs',link('Презентации','#home'),ic('right'),h('span','',d.title)),h('div','view-actions',link('Вы — нам / Мы — вам',exchangeHref(d),'deal-jump'),btn('Содержание','textlink','outline',undefined,'list'),only('contact','send','Связаться с Анатолием Соболевым',undefined,'icon-act full-contact'),only('full','full','Полный экран')));
+ const top=h('div','viewer-head wrap',h('div','breadcrumbs',link('Презентации','#home'),ic('right'),h('span','',d.title)),h('div','view-actions',only('contact','send','Связаться с Анатолием Соболевым',undefined,'icon-act full-contact'),only('full','full','Полный экран')));
  const header=s.layout==='exchange'?exchangeTitle(d,s):[h('h1','',s.title),h('p','lead slide-caption',ic(({cover:'brief',steps:'process',list:'list',compare:'layers',team:'people',seasons:'calendar',cases:'grid',feature:'media',products:'code',price:'wallet',closing:'talk',metrics:'plot'})[s.layout]),s.lead)];
  const poster=h('article','poster '+s.layout,h('div','poster-copy',header,quickRows(d,s,i)),s.layout==='exchange'?null:h('div','poster-visual',stageArt(d,s,i)));
  const part=h('div','poster-wrap',poster),notes=inlineTarget('slide-notes'),citations=inlineTarget('slide-citations');
