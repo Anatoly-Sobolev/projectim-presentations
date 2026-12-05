@@ -328,7 +328,7 @@ body::before{background-image:linear-gradient(100deg,#f8fbfffa 4%,#f4f9ffdf 43%,
 
 
 body .home h1,body .poster h1,body .view-title,body .chapter-head h1{color:#215fc1}
-.deal-menu{margin:0 0 12px;color:#2056a9;border-bottom:1px solid #9db8d3}.deal-menu summary{cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 0}.deal-menu summary strong{font-weight:550}.deal-menu summary>.ic:last-child{margin-left:auto}.deal-menu[open] summary>.ic:last-child{transform:rotate(45deg)}.deal-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px 20px;padding:4px 0 15px}.deal-link,.deal-jump{color:#2056a9;text-decoration:underline;text-underline-offset:3px;font-size:14px}.deal-link{display:flex;align-items:center;gap:6px}.deal-link .ic{width:13px}.view-actions{flex-wrap:wrap}.deal-jump{white-space:nowrap}.poster.exchange h1{color:#215fc1}@media(max-width:700px){.viewer-head{flex-wrap:wrap;row-gap:7px}.view-actions .deal-jump{font-size:12px}.deal-menu summary{padding:9px 0}}
+.deal-link,.deal-jump{color:#2056a9;text-decoration:underline;text-underline-offset:3px;font-size:14px}.deal-link{display:flex;align-items:center;gap:6px}.deal-link .ic{width:13px}.view-actions{flex-wrap:wrap}.deal-jump{white-space:nowrap}.poster.exchange h1{color:#215fc1}@media(max-width:700px){.viewer-head{flex-wrap:wrap;row-gap:7px}.view-actions .deal-jump{font-size:12px}.deal-menu summary{padding:9px 0}}
 
 </style></head>
 <body>
@@ -716,18 +716,12 @@ function coverArt(d){
  return lens('tg_studentlabs-12720','Финал ДемоФеста 2026',{shape:'panorama',label:'ДемоФест 2026'})
 }
 function exchangeHref(deck){return deckURL(deck.id,deck.slides.findIndex(s=>s.layout==='exchange'))}
-function exchangeMenu(){
- const box=h('details','deal-menu'),sum=h('summary','',ic('right'),h('strong','','Вы — нам / Мы — вам'),ic('plus'));
- const list=h('nav','deal-links');list.setAttribute('aria-label','Условия по презентациям');
- for(const d of decks)list.append(link(d.title,exchangeHref(d),'deal-link','right'));
- box.append(sum,list);return box
-}
 function renderHome(){
  const choices=h('div','offer-list');for(const d of decks){
   const n=link('',deckURL(d.id),'offer');n.append(h('span','offer-icon',ic(({lab:'layers',development:'code',partner:'people',general:'mic',university:'college'})[d.id])),h('strong','',d.title),h('span','offer-price',d.offer),ic('right'));choices.append(n)
  }
  const show=h('div','home-art object-home',traces(),makeRotor());
- const frame=h('div','home wrap',h('div','home-titles',h('h1','','Проекты и',h('br'),'партнёрство'),h('p','home-lead','«Проектим» собирает студенческие ИТ-команды под задачи компаний и вузов.')),show,h('section','home-menu',h('h2','sr','Выберите презентацию'),exchangeMenu(),choices));
+ const frame=h('div','home wrap',h('div','home-titles',h('h1','','Проекты и',h('br'),'партнёрство'),h('p','home-lead','«Проектим» собирает студенческие ИТ-команды под задачи компаний и вузов.')),show,h('section','home-menu',h('h2','sr','Выберите презентацию'),choices));
  set(main,frame,storyNav())
 }
 function thumb(k){const c=cases[k];return photo(c.image,c.title,'small-thumb '+(c.imgStyle||'photo'))}
